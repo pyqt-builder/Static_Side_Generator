@@ -49,7 +49,7 @@ def _heading_node(block):
 def _list_node(block, ordered=False):
     items = []
     for line in block.splitlines():
-        item_text = line[3:]
+        item_text = line[3:] if ordered else line[2:]
         items.append(ParentNode("li", text_to_children(item_text)))
     return ParentNode("ol" if ordered else "ul", items)
 
