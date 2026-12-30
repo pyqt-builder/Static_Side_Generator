@@ -10,6 +10,14 @@ class TextType(Enum):
     LINK = "link"
     IMAGE = "image"
 
+class BlockType(Enum):
+    PARAGRAPH = "paragraph"
+    HEADING = "heading"
+    CODE = "code"
+    QUOTE = "quote"
+    UNORDERED_LIST = "unordered_list"
+    ORDERED_LIST = "ordered_list"
+
 class TextNode:
     def __init__(self, text: str, text_type: TextType, url: str = None):
         self.text = text
@@ -26,7 +34,7 @@ class TextNode:
 
 
 def text_node_to_html_node(text_node: TextNode) -> LeafNode:
-    if text_node.text_type == TextType.PLAIN:
+    if text_node.text_type in (TextType.PLAIN, TextType.TEXT):
         return LeafNode(tag=None, value=text_node.text)
     elif text_node.text_type == TextType.BOLD:
         return LeafNode(tag="b", value=text_node.text)
